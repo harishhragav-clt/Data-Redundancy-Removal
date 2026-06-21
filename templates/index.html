@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Redundancy Removal System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="hero-icon">
+    📊
+    </div>
+
+    <h1>📊 Cloud Data Redundancy Removal System</h1>
+
+    <p class="subtitle">
+        Detect, analyze and remove duplicate records instantly.
+    </p>
+
+    <form action="/process" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="file" required>
+
+        <br><br>
+
+        <button type="submit">Upload & Process</button>
+
+    </form>
+
+    {% if total %}
+
+    <hr>
+
+    <div class="result-card">
+
+        <h3>📊 Data Analysis Dashboard</h3>
+
+        <div class="stats-container">
+
+            <div class="stat-box">
+                <span class="number">{{ total }}</span>
+                <span class="label">Total Records</span>
+            </div>
+
+            <div class="stat-box">
+                <span class="number">{{ unique }}</span>
+                <span class="label">Unique Records</span>
+            </div>
+
+            <div class="stat-box">
+                <span class="number">{{ removed }}</span>
+                <span class="label">Duplicates Removed</span>
+            </div>
+
+        </div>
+
+        <h4>Data Quality Score: {{ quality }}%</h4>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+                style="width:{{ quality }}%">
+            </div>
+        </div>
+
+        <p class="success-text">
+            ✅ Database cleaned successfully and duplicate entries removed.
+        </p>
+
+        {% if download %}
+        <a href="/download">
+            <button type="button" class="download-btn">
+                ⬇ Download Clean CSV
+            </button>
+        </a>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
